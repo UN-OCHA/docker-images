@@ -33,7 +33,7 @@ VERSION86=8.6.1-r0
 
 EXTRAVERSION=-202612-02
 
-STABILITY=stable
+STABILITY=unstable
 REGISTRY=public.ecr.aws/unocha
 
 # Is there a version?
