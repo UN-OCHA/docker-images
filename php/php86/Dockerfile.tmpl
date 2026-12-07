@@ -18,7 +18,7 @@ LABEL org.label-schema.schema-version="1.0" \
       org.label-schema.description="This service provides a php-fpm platform with composer." \
       org.label-schema.vcs-url=$VCS_URL \
       org.label-schema.vcs-ref=$VCS_REF \
-      info.humanitarianresponse.composer="2.9.5" \
+      info.humanitarianresponse.composer="2.11.3" \
       org.opencontainers.image.authors="ops+docker@reliefweb.int"
 
 COPY etc/my.cnf.d/client.cnf /client.cnf
@@ -26,7 +26,7 @@ COPY etc/my.cnf.d/client.cnf /client.cnf
 RUN apk add --update-cache \
         git \
         patch \
-        php85 \
+        php86 \
         mysql-client && \
     rm -rf /var/cache/apk/* && \
     \
