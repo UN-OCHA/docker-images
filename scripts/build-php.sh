@@ -8,10 +8,10 @@ SEVEN=0
 EIGHT=0
 EIGHTONE=0
 EIGHTTWO=0
-EIGHTTHREE=1
-EIGHTFOUR=1
-EIGHTFIVE=1
-EIGHTSIX=0
+EIGHTTHREE=0
+EIGHTFOUR=0
+EIGHTFIVE=0
+EIGHTSIX=1
 
 BASE7=3.15-202203-01
 BASE8=3.16
@@ -255,7 +255,7 @@ else
 fi
 
 if [ ${EIGHTSIX} -eq 1 ]; then
-STABILITY=unstable
+STABILITY=experimental
 
 # First off, we build the base php 8.6 image.
 pushd php/base/php86 && \
@@ -264,7 +264,7 @@ pushd php/base/php86 && \
   popd
 
 # Build the standard php 8.6 image.
-pushd php/php85 && \
+pushd php/php86 && \
   make VERSION=${VERSION86} EXTRAVERSION=${EXTRAVERSION} UPSTREAM=${VERSION86}${EXTRAVERSION} buildx && \
   make VERSION=${VERSION86} EXTRAVERSION=${EXTRAVERSION} MANIFEST_VERSION=8.6-${STABILITY} tagx && \
   popd
