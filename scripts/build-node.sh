@@ -233,24 +233,24 @@ for ver in $VERS; do
 
     major=$(echo $ver | awk -F \. '{ print $1 }')
     npm=$(docker run --rm --entrypoint sh node:${ver}-${BASE_ALPINE} -c "npm --version")
-    yarn=$(docker run --rm --entrypoint sh node:${ver}-${BASE_ALPINE} -c "yarn --version")
+    yarn=$(docker run --rm --entrypoint sh node:${ver}-${BASE_ALPINE} -c "yarn --version" || echo "latest")
 
     echo -en "\nBuilding alpine based version:\nalpine: ${BASE_ALPINE}\nnode:$ver\nnode major: $major\nnpm: $npm\nyarn: $yarn\n"
 
     # nodejs-base alpine
-    auth && build_node_base_alpine $ver $major $npm $yarn
+    # auth && build_node_base_alpine $ver $major $npm $yarn
 
     # nodejs alpine
-    auth && build_node_alpine $ver $major
+    # auth && build_node_alpine $ver $major
 
     # nodejs alpine builder
-    auth && build_node_builder $ver $major
+    # auth && build_node_builder $ver $major
 
     ### Debian based
 
     major=$(echo $ver | awk -F \. '{ print $1 }')
     npm=$(docker run --rm --entrypoint sh node:${ver}-${BASE_DEBIAN} -c "npm --version")
-    yarn=$(docker run --rm --entrypoint sh node:${ver}-${BASE_DEBIAN} -c "yarn --version")
+    yarn=$(docker run --rm --entrypoint sh node:${ver}-${BASE_DEBIAN} -c "yarn --version" || echo "latest")
 
     echo -en "\nBuilding debian based version:\ndebian: ${BASE_DEBIAN}\nnode:$ver\nnode major: $major\nnpm: $npm\nyarn: $yarn\n"
 

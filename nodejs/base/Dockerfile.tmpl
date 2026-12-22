@@ -48,6 +48,9 @@ RUN set -x && apk update && \
         shadow \
         curl \
         git && \
+   test -x /usr/local/bin/yarn || ( \
+        npm install -g corepack@0.36.0 && \
+        corepack enable ) && \
    yarn global add \
         grunt-cli && \
    yarn cache clean && \
